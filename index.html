@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR CyberLab | Cybersecurity Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --green: #00ff88;
+    --dark: #080d0b;
+    --gray: #9aada3;
+}
+
+body {
+    background: var(--dark);
+    color: #e8f5ed;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 9%;
+    border-bottom: 1px solid #183328;
+    position: sticky;
+    top: 0;
+    background: rgba(8,13,11,0.96);
+    z-index: 10;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #d5e5dc;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 12%;
+    background: radial-gradient(ellipse at 80% 50%, #063522, transparent 45%);
+}
+
+.tag {
+    color: var(--green);
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--green);
+    text-shadow: 0 0 25px #00ff8866;
+}
+
+.cursor {
+    animation: blink 0.7s infinite;
+}
+
+.hero p {
+    color: var(--gray);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: var(--green);
+    color: #06130c;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-right: 12px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    box-shadow: 0 0 25px #00ff8877;
+    transform: translateY(-3px);
+}
+
+.btn2 {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green);
+}
+
+section {
+    padding: 85px 12%;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.section-title span {
+    color: var(--green);
+}
+
+.about p {
+    color: var(--gray);
+    line-height: 1.9;
+    max-width: 750px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #101a14;
+    border: 1px solid #1b3c2b;
+    padding: 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: var(--green);
+    transform: translateY(-6px);
+}
+
+.card h3 {
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: var(--gray);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.terminal {
+    background: #050a07;
+    border: 1px solid #24583c;
+    border-radius: 8px;
+    padding: 25px;
+    font-family: monospace;
+    line-height: 2;
+    color: var(--green);
+    box-shadow: 0 0 25px #00ff8810;
+}
+
+.terminal .white {
+    color: white;
+}
+
+.contact p {
+    color: var(--gray);
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #183328;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--green);
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a { margin: 0; }
+
+    .hero { padding: 65px 8%; }
+
+    section { padding: 65px 8%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AR_CYBERLAB<span>_</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#lab">Cyber Lab</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="tag">// WELCOME TO MY DIGITAL WORLD</div>
+
+    <h1>
+        Think. Learn.<br>
+        <span id="typing"></span><span class="cursor">|</span>
+    </h1>
+
+    <p>
+        Hi, I'm the creator of AR CyberLab.
+        A Computer Science student exploring Linux,
+        Networking and Cybersecurity.
+        Learning today to secure tomorrow.
+    </p>
+
+    <div class="buttons">
+        <a href="#projects" class="btn">Explore Projects</a>
+        <a href="#about" class="btn btn2">About Me</a>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <p>
+        I'm a Computer Science student passionate about technology,
+        problem solving and cybersecurity. My journey is about
+        understanding how systems work, discovering vulnerabilities
+        and learning how to protect digital environments.
+        This website documents my learning journey and projects.
+    </p>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>01 / Linux</h3>
+            <p>Learning Linux commands, system administration and terminal workflows.</p>
+        </div>
+
+        <div class="card">
+            <h3>02 / Networking</h3>
+            <p>Understanding IP addresses, DNS, protocols and network discovery.</p>
+        </div>
+
+        <div class="card">
+            <h3>03 / Python</h3>
+            <p>Building programming foundations and exploring automation.</p>
+        </div>
+
+        <div class="card">
+            <h3>04 / Security</h3>
+            <p>Studying ethical hacking and defensive security in legal labs.</p>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Linux Practice</h3>
+            <p>Hands-on Linux learning and command-line experiments.</p>
+        </div>
+
+        <div class="card">
+            <h3>DNS Discovery</h3>
+            <p>Exploring DNS records and understanding how domains work.</p>
+        </div>
+
+        <div class="card">
+            <h3>CyberLab</h3>
+            <p>A personal environment for safe cybersecurity experiments.</p>
+        </div>
+    </div>
+</section>
+
+<section id="lab">
+    <h2 class="section-title">Cyber <span>Lab</span></h2>
+
+    <div class="terminal">
+        <div class="white">┌──(ar㉿ar-cyberlab)-[~]</div>
+        <div>$ whoami</div>
+        <div class="white">Cybersecurity Learner</div>
+        <div>$ current_focus</div>
+        <div class="white">Linux | Networking | DNS</div>
+        <div>$ mission</div>
+        <div class="white">Learn. Practice. Protect.</div>
+        <div>$ <span>▋</span></div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+
+    <p>
+        Interested in technology, cybersecurity or learning together?
+        Feel free to connect.
+    </p>
+
+    <br>
+    <a href="mailto:your-email@example.com" class="btn">Contact Me</a>
+</section>
+
+</main>
+
+<footer>
+    © 2026 <span>AR CyberLab</span> | Built for Learning & Security
+</footer>
+
+<script>
+const words = ["Secure.", "Explore.", "Create.", "Innovate."];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const typing = document.getElementById("typing");
+    const word = words[wordIndex];
+
+    if (!deleting) {
+        typing.textContent = word.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === word.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1200);
+            return;
+        }
+    } else {
+        typing.textContent = word.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 70 : 120);
+}
+
+typeEffect();
+</script>
+
+</body>
+</html>
