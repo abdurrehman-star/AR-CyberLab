@@ -1,63 +1,263 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Android Security Scan</title>
+<title>System Security Monitor</title>
+
 <style>
+* { box-sizing: border-box; }
+
 body {
- background:#050505;
- color:#00ff66;
- font-family:monospace;
- text-align:center;
- padding:50px 15px;
+ margin: 0;
+ background: #020403;
+ color: #00ff66;
+ font-family: monospace;
+ overflow-x: hidden;
+ padding: 18px;
 }
-h1 { margin-top:60px; }
-#status { font-size:19px; margin:35px 0; }
+
+canvas {
+ position: fixed;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ opacity: .18;
+ z-index: -1;
+}
+
+.container {
+ max-width: 700px;
+ margin: 25px auto;
+ border: 1px solid #00ff6655;
+ background: rgba(0,10,5,.94);
+ padding: 20px;
+ box-shadow: 0 0 25px #00ff6622;
+}
+
+.header {
+ text-align: center;
+ border-bottom: 1px solid #00ff6655;
+ padding-bottom: 15px;
+}
+
+h1 {
+ color: #00ff66;
+ font-size: 24px;
+ text-shadow: 0 0 12px #00ff66;
+}
+
+.warning {
+ color: #ff3030;
+ font-weight: bold;
+ animation: blink 1s infinite;
+}
+
+@keyframes blink {
+ 50% { opacity: .25; }
+}
+
+.status {
+ margin: 20px 0;
+ color: #ff3333;
+}
+
 .bar {
- height:15px;
- border:1px solid #00ff66;
- border-radius:10px;
- overflow:hidden;
+ width: 100%;
+ height: 17px;
+ border: 1px solid #00ff66;
+ margin-top: 12px;
 }
+
 #progress {
- height:100%;
- width:0;
- background:#00ff66;
+ height: 100%;
+ width: 0%;
+ background: #00ff66;
+ box-shadow: 0 0 12px #00ff66;
+}
+
+#percent {
+ text-align: right;
+}
+
+.terminal {
+ background: #000;
+ border: 1px solid #145b31;
+ padding: 14px;
+ height: 190px;
+ overflow: hidden;
+ font-size: 12px;
+ color: #00ff66;
+ line-height: 1.7;
+}
+
+#logs {
+ margin: 0;
+ white-space: pre-wrap;
+}
+
+.final {
+ display: none;
+ text-align: center;
+ padding: 35px 5px;
+}
+
+.final h1 {
+ color: #ff3030;
+ font-size: 34px;
+}
+
+.final h2 {
+ color: #00ff66;
+}
+
+.footer {
+ text-align: center;
+ font-size: 11px;
+ color: #56866a;
+ margin-top: 20px;
 }
 </style>
 </head>
+
 <body>
 
-<h1>ANDROID SECURITY SCAN</h1>
-<div id="status">Connecting to device...</div>
-<div class="bar"><div id="progress"></div></div>
-<h2 id="percent">0%</h2>
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+ <div id="scanner">
+
+  <div class="header">
+   <h1>AR // SYSTEM MONITOR</h1>
+   <p class="warning">⚠ SECURITY ALERT ⚠</p>
+   <p>ADVANCED SYSTEM SCAN</p>
+  </div>
+
+  <div class="status" id="status">
+   INITIALIZING SECURITY SCAN...
+  </div>
+
+  <div class="bar">
+   <div id="progress"></div>
+  </div>
+
+  <h3 id="percent">0%</h3>
+
+  <h3>LIVE TERMINAL OUTPUT</h3>
+
+  <div class="terminal">
+   <pre id="logs">> Starting simulation...
+> Loading security modules...
+> Establishing demo connection...</pre>
+  </div>
+
+  <div class="footer">
+   AR CYBERLAB // VISUAL DEMO
+  </div>
+
+ </div>
+
+ <div class="final" id="final">
+  <h1>😂 JUST A PRANK!</h1>
+  <h2>YOUR PHONE IS SAFE ❤️</h2>
+  <h3>But your brain needs an update! 🤣</h3>
+  <p>AR CYBERLAB</p>
+ </div>
+
+</div>
 
 <script>
+// Matrix background
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+ canvas.width = window.innerWidth;
+ canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+const chars = "0101010101ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const size = 14;
+let drops = [];
+
+function resetDrops() {
+ drops = Array(Math.ceil(canvas.width / size)).fill(1);
+}
+
+resetDrops();
+
+setInterval(() => {
+ ctx.fillStyle = "rgba(0,0,0,0.08)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle = "#00ff66";
+ ctx.font = size + "px monospace";
+
+ drops.forEach((y,i) => {
+  const char = chars[Math.floor(Math.random()*chars.length)];
+  ctx.fillText(char,i*size,y*size);
+
+  if(y*size > canvas.height && Math.random() > .975) {
+   drops[i] = 0;
+  }
+  drops[i]++;
+ });
+}, 55);
+
+// Fake scan animation
 let p = 0;
 
-let timer = setInterval(() => {
- p += 2;
+const messages = [
+ "INITIALIZING SCAN...",
+ "ANALYZING DEMO SYSTEM...",
+ "CHECKING SECURITY STATUS...",
+ "RUNNING VISUAL DIAGNOSTICS...",
+ "FINALIZING SIMULATION..."
+];
+
+const fakeLogs = [
+ "> Security modules loaded",
+ "> Demo system initialized",
+ "> Checking visual status...",
+ "> Analyzing simulated data...",
+ "> Running diagnostic sequence...",
+ "> No real device access",
+ "> Preparing final report..."
+];
+
+let logIndex = 0;
+
+const timer = setInterval(() => {
+ p += 1;
 
  document.getElementById("progress").style.width = p + "%";
  document.getElementById("percent").innerText = p + "%";
 
- document.getElementById("status").innerText =
- p < 40 ? "Scanning Android system..." :
- p < 80 ? "Checking WhatsApp security..." :
- "Finalizing scan...";
+ const stage = Math.min(
+  Math.floor(p / 20),
+  messages.length - 1
+ );
 
- if (p >= 100) {
+ document.getElementById("status").innerText =
+  messages[stage];
+
+ if(p % 12 === 0 && logIndex < fakeLogs.length) {
+  document.getElementById("logs").textContent +=
+   "\n" + fakeLogs[logIndex];
+  logIndex++;
+ }
+
+ if(p >= 100) {
   clearInterval(timer);
 
-  document.body.innerHTML = `
-   <h1 style="margin-top:100px">😂 JUST A PRANK!</h1>
-   <h2>Your phone is safe!</h2>
-   <h2>But your brain needs an update! 🤣</h2>
-  `;
+  document.getElementById("scanner").style.display = "none";
+  document.getElementById("final").style.display = "block";
  }
-}, 200);
+}, 150);
 </script>
 
 </body>
