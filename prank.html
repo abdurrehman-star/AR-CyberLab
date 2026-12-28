@@ -1,55 +1,73 @@
-
+k
 <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Android Security Scan</title>
+
 <style>
 body {
- background:#050505;
- color:#00ff66;
- font-family:monospace;
- text-align:center;
- padding:50px 15px;
+ background: #050505;
+ color: #00ff66;
+ font-family: monospace;
+ text-align: center;
+ padding: 50px 15px;
 }
-h1 { margin-top:60px; }
-#status { font-size:19px; margin:35px 0; }
+
+h1 {
+ margin-top: 60px;
+}
+
+#status {
+ font-size: 19px;
+ margin: 35px 0;
+}
+
 .bar {
- height:15px;
- border:1px solid #00ff66;
- border-radius:10px;
- overflow:hidden;
+ height: 15px;
+ border: 1px solid #00ff66;
+ border-radius: 10px;
+ overflow: hidden;
 }
+
 #progress {
- height:100%;
- width:0;
- background:#00ff66;
+ height: 100%;
+ width: 0%;
+ background: #00ff66;
 }
-#closeBtn {
- display:none;
- margin:30px auto;
- padding:14px 25px;
- background:#00ff66;
- color:#000;
- border:0;
- border-radius:8px;
- font-size:17px;
- font-weight:bold;
- cursor:pointer;
+
+#returnBtn {
+ display: none;
+ margin: 30px auto;
+ padding: 15px 25px;
+ background: #00ff66;
+ color: #000;
+ border: none;
+ border-radius: 8px;
+ font-size: 17px;
+ font-weight: bold;
+ cursor: pointer;
 }
 </style>
 </head>
+
 <body>
 
 <h1>ANDROID SECURITY SCAN</h1>
+
 <div id="status">Connecting to device...</div>
-<div class="bar"><div id="progress"></div></div>
+
+<div class="bar">
+ <div id="progress"></div>
+</div>
+
 <h2 id="percent">0%</h2>
 
 <script>
 let p = 0;
 
 let timer = setInterval(() => {
+
  p += 2;
 
  document.getElementById("progress").style.width = p + "%";
@@ -61,38 +79,51 @@ let timer = setInterval(() => {
  "Finalizing scan...";
 
  if (p >= 100) {
+
   clearInterval(timer);
 
   document.body.innerHTML = `
    <h1 style="margin-top:100px">😂 JUST A PRANK!</h1>
+
    <h2>Your phone is safe!</h2>
+
    <h2>But your brain needs an update! 🤣</h2>
-   <p id="countdown">Close button in 5 seconds...</p>
-   <button id="closeBtn">CLOSE PRANK 😂</button>
+
+   <p id="countdown">Return button in 5 seconds...</p>
+
+   <button id="returnBtn">RETURN TO AR CYBERLAB 🏠</button>
   `;
 
   let seconds = 5;
 
   let countdownTimer = setInterval(() => {
+
    seconds--;
+
    document.getElementById("countdown").innerText =
-    seconds > 0 ? "Close button in " + seconds + " seconds..." :
-    "You can close this page now!";
+    seconds > 0
+    ? "Return button in " + seconds + " seconds..."
+    : "Ready to return!";
 
    if (seconds <= 0) {
+
     clearInterval(countdownTimer);
-    document.getElementById("closeBtn").style.display = "block";
+
+    document.getElementById("returnBtn").style.display = "block";
+
    }
+
   }, 1000);
 
-  document.getElementById("closeBtn").onclick = () => {
-   window.close();
-   document.getElementById("countdown").innerText =
-    "If the page is still open, press Back to leave.";
+  document.getElementById("returnBtn").onclick = () => {
+   window.location.href = "./";
   };
+
  }
+
 }, 200);
 </script>
 
 </body>
 </html>
+
